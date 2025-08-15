@@ -1,0 +1,27 @@
+file: /medical-qa-system/config.yaml
+
+# Configuration settings for the Medical Question-Answering System
+data:
+  raw_data_path: "data/raw/medical_qa.csv"
+  processed_data_path: "data/processed/processed_qa.csv"
+
+model:
+  type: "LogisticRegression"  # Specify the type of model to use
+  parameters:
+    C: 1.0  # Inverse of regularization strength
+    max_iter: 100  # Maximum number of iterations for convergence
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+
+training:
+  test_size: 0.2  # Proportion of the dataset to include in the test split
+  random_seed: 42  # Seed for random number generator
+
+logging:
+  level: "INFO"  # Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  log_file: "logs/training.log"  # Path to the log file
